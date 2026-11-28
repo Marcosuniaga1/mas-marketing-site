@@ -24,8 +24,7 @@ html, body { margin: 0; overflow-x: hidden; }
 h1, h2, h3, p, td, b { overflow-wrap: break-word; }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: var(--gold); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a:focus-visible, button:focus-visible, .wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .wide { max-width: 1040px; }
 section { padding-block: 56px; border-top: 1px solid var(--line); }
 h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
@@ -59,46 +58,20 @@ p { margin: 0 0 14px; max-width: 65ch; }
 .play { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; }
 .play::after { content: ""; border-left: 18px solid var(--gold); border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 5px; }
 
-.stakes { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 12px; }
-.stakes li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-.stakes b { display: block; font-family: var(--display); margin-bottom: 2px; }
 
-.table-scroll { overflow-x: auto; margin: 18px 0 8px; border: 1px solid var(--line); border-radius: 12px; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-family: var(--display); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--surface); white-space: nowrap; }
-tr:last-child td { border-bottom: 0; }
-td:first-child { color: var(--muted); }
 
 .fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; min-width: 0; }
-.panel.gold { border-color: rgba(201,168,76,.55); background: linear-gradient(180deg, var(--gold-soft), transparent 60%), var(--surface); }
+.panel.accent { border-color: rgba(201,168,76,.55); background: linear-gradient(180deg, var(--gold-soft), transparent 60%), var(--surface); }
 .chk, .no { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
 .chk li, .no li { padding-left: 24px; position: relative; }
 .chk li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 10px; height: 6px; border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(-45deg); }
 .no li::before { content: "–"; position: absolute; left: 4px; color: var(--faint); }
 
-.steps { list-style: none; padding: 0; margin: 20px 0; counter-reset: s; display: grid; gap: 18px; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr; gap: 14px; }
-.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--display); font-weight: 800; font-size: 26px; color: var(--gold); line-height: 1.1; }
-.steps b { font-family: var(--display); }
 
-details { border-bottom: 1px solid var(--line); }
-summary { cursor: pointer; list-style: none; padding: 16px 32px 16px 0; font-family: var(--display); font-weight: 700; font-size: 17px; position: relative; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 22px; color: var(--gold); }
-details[open] summary::after { content: "−"; }
-details p { color: var(--muted); }
 
-.final { text-align: center; }
-.final p { margin-inline: auto; }
-.final .cta-row { justify-content: center; }
 footer.page { padding-block: 32px 48px; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); }
-footer.page p { max-width: none; }
 
-/* Botón flotante en móvil */
-.sticky { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px max(16px, env(safe-area-inset-left, 0px)) max(10px, env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, transparent, rgba(10,10,10,.95) 35%); display: none; z-index: 10; }
-.sticky .btn { width: 100%; }
 
 @media (max-width: 760px) {
   .hero { padding-block: 28px 36px; }
@@ -106,22 +79,45 @@ footer.page p { max-width: none; }
   .btn { width: 100%; }
   .fit { grid-template-columns: 1fr; }
   section { padding-block: 44px; }
-  .sticky { display: block; }
-  body { padding-bottom: 76px; }
-}
+  }
+
+/* Ajustes minimalistas */
+.hero { text-align: center; padding-block: max(44px, env(safe-area-inset-top, 0px)) 56px; }
+.hero .brand { display: block; margin: 0 0 44px; font-size: 17px; letter-spacing: -.01em; }
+.hero .eyebrow { margin-bottom: 16px; }
+.hero h1 { max-width: 18ch; margin: 0 auto; }
+.hero .lead { margin: 18px auto 0; }
+.hero .cta-row { justify-content: center; margin-top: 28px; }
+.hero .note { margin: 12px auto 0; }
+.center { text-align: center; }
+footer.page { text-align: center; }
+footer.page p { margin-inline: auto; }
+.panel.accent h3 { color: var(--gold); }
+
+/* Encabezado en dos líneas y video visible sin scroll */
+.hero { padding-block: max(24px, env(safe-area-inset-top, 0px)) 48px; }
+.hero .brand { margin-bottom: 22px; font-size: 15px; }
+.hero .eyebrow { margin-bottom: 10px; }
+.hero h1 { max-width: none; font-size: clamp(26px, 3.6vw, 42px); letter-spacing: -.015em; }
+.hero .lead { font-size: 16px; margin-top: 10px; }
+.hero .video { margin-top: 20px; max-width: 680px; margin-inline: auto; }
+.hero .cta-row { margin-top: 20px; }
+@media (max-width: 760px) { .hero { padding-block: 20px 40px; } .hero .brand { margin-bottom: 16px; } }
+.br { display: inline; }
+@media (max-width: 760px) { .br { display: none; } }
 </style>
 </head>
 <body>
 
 <header class="wrap hero">
-  <div class="brand">MAS<span class="dot">.</span>&nbsp;marketing <span class="x">×</span> Hipócrates Salud</div>
+  <div class="brand">MAS<span class="dot">.</span> marketing <span class="x">×</span> Hipócrates Salud</div>
   <div class="eyebrow">Para clínicas y centros médicos</div>
-  <h1>Montaste tu centro para atender pacientes, <span class="gold">no para perseguirlos.</span></h1>
-  <p class="lead" style="margin-top:18px">Mira este video de 3 minutos. Te mostramos por qué se pierden citas entre WhatsApp, la agenda y los informes, y cómo lo resuelve Hipócrates Salud.</p>
+  <h1>Cada mensaje sin responder<br class="br"> es una cita que se va <span class="gold">a otra clínica.</span></h1>
+  <p class="lead">Un video de 3 minutos para quienes dirigen un centro de salud.</p>
 
   <div class="video" id="video">
     <!-- Cuando el video esté en YouTube (no listado), pega su ID en VIDEO_ID al final del archivo -->
-    <div class="soon"><div class="play" aria-hidden="true"></div><b>Video en producción</b><span class="muted small">Mientras tanto, escríbele directo al equipo de Hipócrates.</span></div>
+    <div class="soon"><div class="play" aria-hidden="true"></div><b>Video en producción</b></div>
   </div>
 
   <div class="cta-row">
@@ -130,109 +126,37 @@ footer.page p { max-width: none; }
       Quiero verlo en mi clínica
     </a>
   </div>
-  <p class="small muted" style="margin-top:12px">Te atiende directamente el equipo de Hipócrates por WhatsApp.</p>
+  <p class="small muted note">Te atiende directamente el equipo de Hipócrates por WhatsApp.</p>
 </header>
 
 <section>
   <div class="wrap">
-    <div class="eyebrow">Lo que pasa hoy</div>
-    <h2>Las citas no se pierden en la consulta. Se pierden antes y después.</h2>
-    <ul class="stakes">
-      <li><b>Mensajes que nadie alcanza a contestar.</b>Un paciente escribe el lunes para pedir cita, nadie responde a tiempo y el miércoles ya está en otra clínica.</li>
-      <li><b>Agendas en lugares distintos.</b>Cada especialista lleva la suya en papel, Excel o Google, y nadie ve el cuadro completo del centro.</li>
-      <li><b>Pacientes que no llegan.</b>El recordatorio depende de que la recepción tenga tiempo, y el consultorio queda vacío sin aviso.</li>
-      <li><b>Médicos escribiendo de noche.</b>Historias e informes que ya se dijeron en voz alta durante la consulta se vuelven a redactar al cerrar.</li>
-      <li><b>Controles que nunca se agendan.</b>El paciente que debía volver en tres meses no vuelve, y nadie lo llama.</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow">La plataforma</div>
-    <h2>Hipócrates conecta las piezas que hoy trabajan solas</h2>
-    <p class="muted">Una plataforma hecha para clínicas y centros médicos de Latinoamérica.</p>
-    <div class="table-scroll"><table>
-      <thead><tr><th>Hoy</th><th>Con Hipócrates</th></tr></thead>
-      <tbody>
-        <tr><td>WhatsApp saturado</td><td>Un asistente con IA responde, agenda, cobra y envía recordatorios las 24 horas</td></tr>
-        <tr><td>Agendas dispersas</td><td>Todos los profesionales, salas y servicios en un solo calendario</td></tr>
-        <tr><td>Informes al final del día</td><td>Scribe transcribe la consulta y redacta el informe para que el médico lo revise</td></tr>
-        <tr><td>Historias en carpetas o archivos sueltos</td><td>Historia clínica con plantillas compartidas y recetas con el membrete del centro</td></tr>
-        <tr><td>Pacientes que no vuelven</td><td>Seguimiento que identifica controles pendientes para contactar a tiempo</td></tr>
-        <tr><td>Caja y cobros aparte</td><td>Cobros, caja, nómina e inventario en la misma plataforma</td></tr>
-      </tbody>
-    </table></div>
-    <p class="small muted">También incluye telemedicina, portal del paciente, permisos por rol y cifrado de datos.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Para quién es</div>
-    <h2>Pensada para centros con varios profesionales</h2>
+    <div class="eyebrow center">Para quién es</div>
     <div class="fit">
-      <div class="panel gold">
+      <div class="panel accent">
         <h3>Te conviene si</h3>
         <ul class="chk">
-          <li>Diriges una clínica, centro médico o consultorio con 2 o más especialistas</li>
-          <li>WhatsApp es tu canal principal para citas</li>
-          <li>Tienes ausencias frecuentes o pacientes que no regresan a control</li>
+          <li>Diriges un centro con 2 o más especialistas</li>
+          <li>Recibes las citas por WhatsApp</li>
+          <li>Tienes ausencias o pacientes que no vuelven a control</li>
           <li>Tus médicos pierden horas documentando</li>
         </ul>
       </div>
       <div class="panel">
-        <h3>Quizás no todavía si</h3>
+        <h3>Quizás todavía no si</h3>
         <ul class="no">
           <li>Atiendes solo y con pocas citas por semana</li>
-          <li>No usas WhatsApp para hablar con pacientes</li>
-          <li>Buscas una herramienta solo para facturar</li>
+          <li>No usas WhatsApp con tus pacientes</li>
+          <li>Solo buscas una herramienta para facturar</li>
         </ul>
       </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Cómo empezar</div>
-    <h2>Tres pasos, y ninguno te quita la tarde</h2>
-    <ol class="steps">
-      <li><div><b>Escribes por WhatsApp</b><br><span class="muted">Con el botón de esta página. Te responde el equipo de Hipócrates.</span></div></li>
-      <li><div><b>Ves la plataforma en una llamada</b><br><span class="muted">Te la muestran con casos de tu tipo de centro y resuelven tus dudas.</span></div></li>
-      <li><div><b>Te acompañan en la implementación</b><br><span class="muted">Si decides avanzar, su equipo configura la plataforma contigo.</span></div></li>
-    </ol>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Preguntas frecuentes</div>
-    <h2>Lo que conviene saber antes de escribir</h2>
-    <details><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño del centro y de los módulos que uses. El equipo de Hipócrates te muestra las opciones en la llamada, con facturación mensual o anual.</p></details>
-    <details><summary>¿Qué pasa con los datos de mis pacientes?</summary><p>Hipócrates usa permisos por rol, cifrado AES-256 y trabaja según las leyes de protección de datos de cada país donde opera. Puedes pedir el detalle en la llamada.</p></details>
-    <details><summary>¿Mi equipo tiene que aprender un sistema nuevo desde cero?</summary><p>El equipo de Hipócrates hace la implementación y acompaña a tu personal en el arranque. En la llamada puedes preguntar cuánto tiempo toma en un centro de tu tamaño.</p></details>
-    <details><summary>¿Qué papel tiene MAS Marketing Agency?</summary><p>Tenemos una alianza estratégica con Hipócrates Salud porque trabajamos con profesionales de la salud. Nosotros te presentamos la plataforma; la demostración, la venta, la implementación y el soporte están a cargo del equipo de Hipócrates.</p></details>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap">
-    <div class="eyebrow">Siguiente paso</div>
-    <h2>Mira cómo se vería Hipócrates con tu propia agenda</h2>
-    <p class="muted">Escríbele al equipo de Hipócrates y agenda una demostración.</p>
-    <div class="cta-row">
-      <a class="btn btn-gold wa" href="#" target="_blank" rel="noopener">Quiero verlo en mi clínica</a>
     </div>
   </div>
 </section>
 
 <footer class="page"><div class="wrap">
-  <p>MAS Marketing Agency · Marco Suniaga · Aliado estratégico de Hipócrates Salud.</p>
-  <p>MAS Marketing Agency forma parte del programa de aliados de Hipócrates Salud y puede recibir una comisión si tu centro contrata la plataforma. Esto no cambia el precio que pagas. Las funciones descritas son las que publica Hipócrates Salud en <a href="https://hipocratesalud.com/" target="_blank" rel="noopener">hipocratesalud.com</a>.</p>
+  <p>MAS Marketing Agency · Aliado estratégico de Hipócrates Salud. Esta alianza puede generarle una comisión a MAS si tu centro contrata la plataforma; tu precio no cambia.</p>
 </div></footer>
-
-<div class="sticky"><a class="btn btn-gold wa" href="#" target="_blank" rel="noopener">Quiero verlo en mi clínica</a></div>
 
 <script>
 (function () {
