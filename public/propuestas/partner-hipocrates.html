@@ -93,6 +93,18 @@ footer.page { padding-block: 32px 48px; color: var(--faint); font-size: 13px; bo
 footer.page { text-align: center; }
 footer.page p { margin-inline: auto; }
 .panel.accent h3 { color: var(--gold); }
+
+/* Encabezado en dos líneas y video visible sin scroll */
+.hero { padding-block: max(24px, env(safe-area-inset-top, 0px)) 48px; }
+.hero .brand { margin-bottom: 22px; font-size: 15px; }
+.hero .eyebrow { margin-bottom: 10px; }
+.hero h1 { max-width: none; font-size: clamp(26px, 3.6vw, 42px); letter-spacing: -.015em; }
+.hero .lead { font-size: 16px; margin-top: 10px; }
+.hero .video { margin-top: 20px; max-width: 680px; margin-inline: auto; }
+.hero .cta-row { margin-top: 20px; }
+@media (max-width: 760px) { .hero { padding-block: 20px 40px; } .hero .brand { margin-bottom: 16px; } }
+.br { display: inline; }
+@media (max-width: 760px) { .br { display: none; } }
 </style>
 </head>
 <body>
@@ -100,7 +112,7 @@ footer.page p { margin-inline: auto; }
 <header class="wrap hero">
   <div class="brand">MAS<span class="dot">.</span> marketing <span class="x">×</span> Hipócrates Salud</div>
   <div class="eyebrow">Para clínicas y centros médicos</div>
-  <h1>Cada mensaje sin responder es una cita que se va <span class="gold">a otra clínica.</span></h1>
+  <h1>Cada mensaje sin responder<br class="br"> es una cita que se va <span class="gold">a otra clínica.</span></h1>
   <p class="lead">Un video de 3 minutos para quienes dirigen un centro de salud.</p>
 
   <div class="video" id="video">
