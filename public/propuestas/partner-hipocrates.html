@@ -6,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Hipócrates Salud: WhatsApp, agenda, historia clínica y seguimiento de pacientes en un solo lugar para clínicas y centros médicos de Latinoamérica.">
 <title>Hipócrates Salud para tu clínica · MAS Marketing Agency</title>
+<!-- Google Analytics 4: mismo ID que el resto de masmarketingagency.com -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KWREZG4CSZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KWREZG4CSZ');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -53,7 +61,7 @@ p { margin: 0 0 14px; max-width: 65ch; }
 /* Video */
 .video { position: relative; aspect-ratio: 16 / 9; margin-top: 30px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 40%, #1d1a10 0%, var(--surface) 55%, var(--bg) 100%); }
 .video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.video video { object-fit: cover; background: #000; }
+.video video { object-fit: contain; background: #000; }
 .video .start { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10,10,10,.35); border: 0; cursor: pointer; padding: 0; }
 .video .start span { width: 84px; height: 84px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; box-shadow: 0 0 40px rgba(201,168,76,.45); transition: transform .15s; }
 .video .start:hover span { transform: scale(1.06); }
@@ -225,6 +233,14 @@ footer.page p { margin-inline: auto; }
   if (params.get("prueba") === "1") WA_NUMBER = WA_PRUEBA;
   var origen = (params.get("c") || params.get("utm_content") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24).toUpperCase();
 
+  // Eventos de GA4 (en Analytics: Informes → Participación → Eventos). Cada uno lleva el origen (?c=)
+  function track(name, extra) {
+    if (typeof window.gtag !== "function") return;
+    var p = { origen: origen || "directo" };
+    for (var k in extra || {}) p[k] = extra[k];
+    window.gtag("event", name, p);
+  }
+
   var answers = { tipo: "", pais: "", especialistas: "" };
   var quiz = document.getElementById("quiz");
   var go = quiz.querySelector(".go");
@@ -236,9 +252,11 @@ footer.page p { margin-inline: auto; }
     var lugar = [city.value.trim(), answers.pais].filter(Boolean).join(", ");
     if (lugar) partes.push(lugar);
     if (answers.especialistas) partes.push(answers.especialistas + (answers.especialistas === "1" ? " especialista" : " especialistas"));
-    var tags = [PARTNER_CODE && "aliado " + PARTNER_CODE, origen && "origen " + origen].filter(Boolean).join(" · ");
-    return "Hola, vengo de MAS Marketing Agency" + (tags ? " (" + tags + ")" : "") + ". Quiero ver cómo funcionaría Hipócrates en mi clínica." +
-      (partes.length ? "\n" + partes.join(" · ") : "");
+    // Referencia al final, en su propia línea: dice de qué red o pieza vino el contacto (y el código de aliado)
+    var ref = [PARTNER_CODE, origen].filter(Boolean).join("-");
+    return "Hola, vengo de parte de MAS Marketing Agency. Quiero ver cómo funcionaría Hipócrates en mi clínica." +
+      (partes.length ? "\n\n" + partes.join(" · ") : "") +
+      (ref ? "\n\nRef. " + ref : "");
   }
   function waHref() { return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message()); }
   function complete() { return answers.tipo && answers.pais && answers.especialistas; }
@@ -255,6 +273,7 @@ footer.page p { margin-inline: auto; }
   document.querySelector(".open-quiz").addEventListener("click", function (e) {
     e.preventDefault();
     quiz.hidden = false;
+    track("hipocrates_abre_preguntas");
     this.parentNode.hidden = true;
     quiz.scrollIntoView({ behavior: "smooth", block: "center" });
   });
@@ -272,6 +291,7 @@ footer.page p { margin-inline: auto; }
 
   go.addEventListener("click", function () {
     if (!complete()) return;
+    track("hipocrates_whatsapp", { tipo: answers.tipo, pais: answers.pais, especialistas: answers.especialistas, transport_type: "beacon" });
     if (WEBHOOK_URL) {
       var data = JSON.stringify({ fecha: new Date().toISOString(), tipo: answers.tipo, pais: answers.pais, ciudad: city.value.trim(), especialistas: answers.especialistas, origen: origen });
       try { navigator.sendBeacon(WEBHOOK_URL, new Blob([data], { type: "text/plain" })); } catch (err) {}
@@ -285,6 +305,13 @@ footer.page p { margin-inline: auto; }
   if (video && start) {
     start.addEventListener("click", function () { video.controls = true; video.play(); start.hidden = true; });
     video.addEventListener("play", function () { start.hidden = true; video.controls = true; });
+    // Cuánto del VSL ve la gente: inicio, 25 %, 50 %, 75 % y completo (cada hito una sola vez)
+    var hitos = { 0: "inicio", 25: "25", 50: "50", 75: "75", 98: "completo" }, vistos = {};
+    video.addEventListener("timeupdate", function () {
+      if (!video.duration) return;
+      var pct = (video.currentTime / video.duration) * 100;
+      for (var h in hitos) if (pct >= +h && !vistos[h]) { vistos[h] = 1; track("hipocrates_video", { avance: hitos[h] }); }
+    });
   }
 
   if (VIDEO_ID) {
