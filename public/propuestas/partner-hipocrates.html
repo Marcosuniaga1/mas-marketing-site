@@ -216,11 +216,13 @@ footer.page p { margin-inline: auto; }
   // Configuración
   var VIDEO_ID = "";               // Opcional: ID de YouTube (no listado). Vacío = se usa el video alojado en el sitio
   var WA_NUMBER = "584122282499";  // WhatsApp del equipo de Hipócrates
+  var WA_PRUEBA = "584129991787";  // Modo de prueba (?prueba=1): el mensaje va al WhatsApp de Marco, no al de Hipócrates
   var PARTNER_CODE = "";           // Código de aliado cuando Hipócrates lo entregue
   var WEBHOOK_URL = "";            // Opcional: URL de Make/Apps Script para guardar cada interesado
 
   // Código de origen de la visita: ...?c=VE-IG (red y país) o ...?c=VE-04 (pieza)
   var params = new URLSearchParams(location.search);
+  if (params.get("prueba") === "1") WA_NUMBER = WA_PRUEBA;
   var origen = (params.get("c") || params.get("utm_content") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24).toUpperCase();
 
   var answers = { tipo: "", pais: "", especialistas: "" };
