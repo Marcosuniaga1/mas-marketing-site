@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
       source: "/propuestas/:slug",
       destination: "/propuestas/:slug.html",
     },
+    // Dirección corta y pública de la landing de Hipócrates (conserva ?c=VE-IG, etc.)
+    {
+      source: "/hipocrates",
+      destination: "/propuestas/partner-hipocrates.html",
+    },
   ],
   // Propuestas: accesibles por enlace directo, pero ocultas para buscadores.
   headers: async () => [
